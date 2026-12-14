@@ -1,0 +1,202 @@
+{
+  "hongkong": {
+    "hand": {
+      "game": "hongkong",
+      "tiles": [
+        "2m",
+        "2m",
+        "2m",
+        "3p",
+        "3p",
+        "3p",
+        "5m",
+        "5m"
+      ],
+      "melds": [
+        {
+          "kind": "pung",
+          "tile": "1m"
+        },
+        {
+          "kind": "pung",
+          "tile": "4s"
+        }
+      ],
+      "source": -1,
+      "seatWind": 1,
+      "roundWind": 1
+    },
+    "selfDraw": [
+      96,
+      -32,
+      -32,
+      -32
+    ],
+    "discard": [
+      64,
+      -32,
+      -16,
+      -16
+    ]
+  },
+  "mcr": {
+    "hand": {
+      "game": "mcr",
+      "tiles": [
+        "2p",
+        "3p",
+        "4p",
+        "2s",
+        "3s",
+        "4s",
+        "6m",
+        "6m",
+        "6m",
+        "5p",
+        "5p"
+      ],
+      "melds": [
+        {
+          "kind": "chow",
+          "tile": "2m"
+        }
+      ],
+      "source": -1,
+      "seatWind": 1,
+      "roundWind": 1
+    },
+    "selfDraw": [
+      57,
+      -19,
+      -19,
+      -19
+    ],
+    "discard": [
+      34,
+      -18,
+      -8,
+      -8
+    ]
+  },
+  "sichuan": {
+    "hand": {
+      "game": "sichuan",
+      "tiles": [
+        "1m",
+        "2m",
+        "3m",
+        "4m",
+        "5m",
+        "6m",
+        "2p",
+        "3p",
+        "4p",
+        "7p",
+        "8p",
+        "9p",
+        "5m",
+        "5m"
+      ],
+      "melds": [],
+      "source": -1,
+      "seatWind": 1,
+      "missingSuit": 3
+    },
+    "selfDraw": [
+      6,
+      -2,
+      -2,
+      -2
+    ],
+    "discard": [
+      1,
+      -1,
+      0,
+      0
+    ]
+  },
+  "taiwan": {
+    "hand": {
+      "game": "taiwan",
+      "tiles": [
+        "4m",
+        "5m",
+        "6m",
+        "7p",
+        "8p",
+        "9p",
+        "2s",
+        "2s",
+        "2s",
+        "6s",
+        "7s",
+        "8s",
+        "5m",
+        "5m"
+      ],
+      "melds": [
+        {
+          "kind": "chow",
+          "tile": "1m"
+        }
+      ],
+      "source": -1,
+      "seatWind": 1,
+      "discards": 20
+    },
+    "selfDraw": [
+      30,
+      -10,
+      -10,
+      -10
+    ],
+    "discard": [
+      9,
+      -9,
+      0,
+      0
+    ]
+  },
+  "riichi": {
+    "hand": {
+      "game": "riichi",
+      "tiles": [
+        "3p",
+        "4p",
+        "5p",
+        "6s",
+        "7s",
+        "8s",
+        "6m",
+        "7m",
+        "8m",
+        "2p",
+        "2p"
+      ],
+      "melds": [
+        {
+          "kind": "chow",
+          "tile": "2m"
+        }
+      ],
+      "source": -1,
+      "seatWind": 1,
+      "roundWind": 1,
+      "indicators": [
+        "9s"
+      ]
+    },
+    "selfDraw": [
+      1500,
+      -500,
+      -500,
+      -500
+    ],
+    "discard": [
+      1500,
+      -1500,
+      0,
+      0
+    ]
+  }
+}
