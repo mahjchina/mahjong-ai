@@ -17,7 +17,7 @@ An [Agent Skill](SKILL.md), a local MCP server and a command line calculator for
 Use Node.js 22.20 or newer and npm. The first score downloads about 3.7 MB of verified calculator assets. Rule lookups and link generation work offline immediately after installation.
 
 ```sh
-git clone https://github.com/Qizhou-Guo/mahjong-ai.git
+git clone https://github.com/mahjchina/mahjong-ai.git
 cd mahjong-ai
 npm ci --ignore-scripts
 node cli.mjs explain_hand hongkong
@@ -36,7 +36,7 @@ Both examples use two exposed pungs. [Try the same comparison in your browser](h
 Install the skill into a project with the Skills CLI. The repository root is the skill directory.
 
 ```sh
-npx skills add Qizhou-Guo/mahjong-ai --skill mahjong-ai
+npx skills add mahjchina/mahjong-ai --skill mahjong-ai
 ```
 
 The skill teaches an agent to identify the right profile, check the winning tile and explain payments. For calculations, connect the MCP server below or run the CLI from a copy with dependencies installed. Installing a skill alone does not register an MCP server.

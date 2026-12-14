@@ -4,7 +4,7 @@
   "description": "Read-only mahjchina teaching tools and local MCP server for five mahjong variants",
   "private": true,
   "type": "module",
-  "repository": "github:Qizhou-Guo/mahjong-ai",
+  "repository": "github:mahjchina/mahjong-ai",
   "license": "MIT",
   "engines": { "node": ">=22.20.0" },
   "scripts": {
