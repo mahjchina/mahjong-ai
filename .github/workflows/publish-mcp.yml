@@ -1,0 +1,42 @@
+name: Publish verified release to the MCP Registry
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    if: github.repository == 'mahjchina/mahjong-ai' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check the public release against this commit
+        env:
+          REPO: ${{ github.repository }}
+          COMMIT: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 "https://raw.githubusercontent.com/$REPO/$COMMIT/server.json" -o server.json
+          version=$(jq -er '.version | select(test("^[0-9]+[.][0-9]+[.][0-9]+$"))' server.json)
+          url="https://github.com/$REPO/releases/download/v$version/mahjong-ai.mcpb"
+          jq -e --arg url "$url" '
+            .name == "io.github.mahjchina/mahjong-ai" and
+            (.packages | length) == 1 and .packages[0].identifier == $url and
+            .packages[0].registryType == "mcpb" and .packages[0].transport.type == "stdio" and
+            (.packages[0].fileSha256 | test("^[a-f0-9]{64}$")) and (.remotes == null)
+          ' server.json
+          curl -fsSL --retry 3 "$url" -o mahjong-ai.mcpb
+          echo "$(jq -r .packages[0].fileSha256 server.json)  mahjong-ai.mcpb" | sha256sum --check -
+          unzip -p mahjong-ai.mcpb manifest.json | jq -e --arg v "$version" '.name == "mahjong-ai" and .version == $v'
+      - name: Verify publisher and register with GitHub OIDC
+        run: |
+          set -euo pipefail
+          archive=mcp-publisher_linux_amd64.tar.gz
+          curl -fsSL --retry 3 "https://github.com/modelcontextprotocol/registry/releases/download/v1.8.31/$archive" -o "$archive"
+          echo "ad97f2a32da996c6844e8c3d2b93973a6b1970cb5353cf902c94f7283877c88f  $archive" | sha256sum --check -
+          tar xzf "$archive" mcp-publisher
+          ./mcp-publisher validate
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish --skip-existing

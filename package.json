@@ -1,13 +1,15 @@
 {
   "name": "mahjong-ai",
-  "version": "0.1.0",
-  "description": "Read-only mahjchina teaching tools and local MCP server for five mahjong variants",
+  "version": "0.1.1",
+  "description": "Score and explain mahjong hands locally with five rule sets and seven languages.",
+  "homepage": "https://mahjchina.com/en/ai-tools/",
   "private": true,
   "type": "module",
   "repository": "github:mahjchina/mahjong-ai",
   "license": "MIT",
   "engines": { "node": ">=22.20.0" },
   "scripts": {
+    "bundle": "node build-bundle.mjs",
     "start": "node mcp.mjs",
     "test": "node --test test.mjs"
   },

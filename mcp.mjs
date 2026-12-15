@@ -1,8 +1,9 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
+import meta from './package.json' with { type: 'json' };
 import { tools, invoke } from './tools.mjs';
 
-const server = new McpServer({ name: 'mahjong-ai', version: '0.1.0' });
+const server = new McpServer({ name: meta.name, version: meta.version });
 for (const [name, { schema, description }] of Object.entries(tools)) {
   server.registerTool(name, {
     description,

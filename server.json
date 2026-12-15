@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.mahjchina/mahjong-ai",
+  "title": "Mahjong AI",
+  "description": "Score and explain mahjong hands locally with five rule sets and seven languages.",
+  "version": "0.1.1",
+  "websiteUrl": "https://mahjchina.com/en/ai-tools/",
+  "repository": {
+    "url": "https://github.com/mahjchina/mahjong-ai",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/mahjchina/mahjong-ai/releases/download/v0.1.1/mahjong-ai.mcpb",
+      "fileSha256": "54304763cae441012f46193b7ed71da2d7b30c8a279a5a5875d8507d118b591a",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

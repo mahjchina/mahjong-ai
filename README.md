@@ -1,8 +1,25 @@
 # Mahjong AI · mahjchina
 
-**Why does the same hand collect 96 on a self-draw and 64 on a discard?** Try the two calls below. The hand stays in the same scoring band. Who pays double changes.
+[Try a hand in your browser](https://mahjchina.com/en/ai-tools/) · [Download the MCP bundle](https://github.com/mahjchina/mahjong-ai/releases/latest/download/mahjong-ai.mcpb) · [Install the Agent Skill](#use-with-an-agent)
 
-An [Agent Skill](SKILL.md), a local MCP server and a command line calculator for [mahjchina](https://mahjchina.com/en/) teaching rules. Each profile has worked examples and a calculator you can use to check the result. No account or API key is needed.
+Score a completed mahjong hand, explain each scoring pattern and check who pays whom. The four local tools use [mahjchina teaching rules](https://mahjchina.com/en/scoring/) for five variants in seven languages. No account or API key is needed.
+
+**Why does the same Hong Kong hand collect 96 on a self-draw and 64 on a discard?** The base stays at 16. On a self-draw all three opponents pay double. On a discard only the discarder does.
+
+> Try asking your assistant<br>
+> Use the mahjchina Hong Kong rules. East seat, East round, no flowers. I called pungs of 1m and 4s. My remaining tiles are 222m333p55m, including the winning 5m. Compare a self-draw with a discard by player 1. Explain the payments and give me a review link for each.
+
+[English](https://mahjchina.com/en/ai-tools/) · [简体中文](https://mahjchina.com/zh-cn/ai-tools/) · [繁體中文](https://mahjchina.com/zh-tw/ai-tools/) · [日本語](https://mahjchina.com/ja/ai-tools/) · [Español](https://mahjchina.com/es/ai-tools/) · [ไทย](https://mahjchina.com/th/ai-tools/) · [Tiếng Việt](https://mahjchina.com/vi/ai-tools/)
+
+## Install the local MCP server
+
+For clients that support Node.js MCP bundles, download `mahjong-ai.mcpb` from the [latest GitHub release](https://github.com/mahjchina/mahjong-ai/releases/latest) and open it in your client. Review the permissions before enabling it. The bundle includes the JavaScript dependencies and needs a compatible Node.js runtime (22.20 or newer). No separate npm install is needed.
+
+The first calculation downloads and verifies about 3.7 MB of calculator files from mahjchina.com. The hand stays on your device during scoring. Your AI client can see your input, and anyone with a review link can read the hand.
+
+For clients with manual stdio settings, follow the [terminal setup](#try-it-in-a-terminal) and [client configuration](#use-with-an-agent) instead. Choose just one server installation.
+
+## Supported rules
 
 | Profile | Input ID | Unit | Review a hand |
 | --- | --- | --- | --- |
@@ -29,7 +46,7 @@ node cli.mjs calculate_score '{"game":"hongkong","tiles":["2m","2m","2m","3p","3
 | Self-draw | 5 | 16 | +96 | −32 | −32 | −32 |
 | Discard by player 1 | 4 | 16 | +64 | −32 | −16 | −16 |
 
-Both examples use two exposed pungs. [Try the same comparison in your browser](https://mahjchina.com/en/calculators/hongkong/#practice-cases).
+Both examples use two exposed pungs. [Switch between the two wins and check the result](https://mahjchina.com/en/ai-tools/).
 
 ## Use with an agent
 
@@ -41,7 +58,7 @@ npx skills add mahjchina/mahjong-ai --skill mahjong-ai
 
 The skill teaches an agent to identify the right profile, check the winning tile and explain payments. For calculations, connect the MCP server below or run the CLI from a copy with dependencies installed. Installing a skill alone does not register an MCP server.
 
-For a local stdio client, complete the terminal setup and replace the example path with the absolute path to your clone.
+If you already installed the MCP bundle, skip the JSON below. For a manual stdio setup, complete the terminal steps and replace the example path with the absolute path to your clone.
 
 ```json
 {
@@ -98,3 +115,9 @@ The tools make no network request containing hand data. Your AI client can still
 Run `npm test` for example payouts, rule lookup, invalid inputs and an MCP client round trip. After one successful calculation, set `MAHJONG_OFFLINE=1` to disallow further asset downloads. Assets live under `$XDG_CACHE_HOME/mahjong-ai` or `~/.cache/mahjong-ai`.
 
 The [rule catalog](rules.json) covers 204 scoring entries in seven languages from the public mahjchina pages, snapshot 2026-12-14. The [MIT license](LICENSE) covers the files in this repository. Separately fetched calculator assets retain their own terms. The private scoring engine source is not distributed here.
+
+## Build and verify a release
+
+After `npm ci --ignore-scripts`, run `npm test` and `npm run bundle`. The build uses the pinned MCPB CLI and a fresh production install with lifecycle scripts disabled. It writes the bundle, SHA256SUMS and registry metadata to `dist/`. A rebuild can differ in ZIP timestamps. Use the digest of the exact bundle you publish.
+
+For a new version, copy `dist/server.json` to the repository root before tagging. Attach the matching bundle and checksums to the GitHub release. The manual registry workflow checks the public file against that commit before using GitHub OIDC to publish it.
